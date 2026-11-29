@@ -237,7 +237,8 @@ function AdminApp() {
     const nextStatus = booking.paymentStatus === 'paid' ? 'unpaid' : 'paid';
     try {
       await updateDoc(doc(db, "bookings", booking.docId), { paymentStatus: nextStatus });
-      alert(`✔ पेमेंट स्थिति '${nextStatus === 'paid' ? 'भुगतान प्राप्त (Paid)' : 'लंबित (Unpaid)}' सेट हुई!`);
+      const statusText = nextStatus === 'paid' ? 'भुगतान प्राप्त (Paid)' : 'लंबित (Unpaid)';
+      alert(`✔ पेमेंट स्थिति '${statusText}' सेट हुई!`);
     } catch (err) {
       alert("एरर: " + err.message);
     }
